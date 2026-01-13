@@ -2,7 +2,7 @@
  Este archivo SQL, Spring Boot lo ejecuta automáticamente al arrancar la aplicación.
  Es empleado para cargar datos iniciales en la base de datos.
 */
-
+/*
 INSERT INTO info (
     nombre,
     descripcion,
@@ -85,3 +85,5 @@ INSERT INTO proyecto_lenguaje (
              ID_PROYECTO,
              ID_LENGUAJE
          );
+
+*/
