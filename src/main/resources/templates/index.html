@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html  xmlns:th="http://www.thymeleaf.org" lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
-<body>
-
-</body>
+    <body>
+        <header th:include="fragments/header"></header>
+        <main   th:include="fragments/main"></main>
+        <footer th:include="fragments/footer"></footer>
+    </body>
 </html>
