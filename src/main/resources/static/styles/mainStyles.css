@@ -36,9 +36,9 @@
 .main-footer{
     min-height: 11.6vh;
     border-top: 1px solid rgba(156, 151, 151, 0.5);
-    margin-top: 2px;
+    /* margin: 3px; */
     padding: 10px;
-    background-color: rgba(29, 29, 29, .5);
+    background-color: rgba(29, 29, 29, .9);
 }
 .content-copyright{
     font-family: 'oswaldregular';
