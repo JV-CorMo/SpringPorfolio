@@ -1,148 +1,171 @@
+<div xmlns:ht="http://www.thymeleaf.org" ht:fragment="main" class=" bg-dark text-light py-3" data-bs-theme="dark">
 
+    <!-- HERO / PRESENTACIÓN -->
+    <header class="container py-5">
+        <div class="d-flex flex-column align-items-center text-center">
 
-    <div xmlns:ht="http://www.thymeleaf.org" ht:fragment="main">
-        <!-- Debe tener 4 secciones -->
-        <!--
-            - Sobre mí
-            - Proyectos
-            - Estudios
-            - Experiencia
-            - Tecnológias
-         -->
-        <div>
-            <div>
-                <img src="" alt="">
+            <img src="" alt="Avatar"
+                 class="img-fluid rounded-circle border border-secondary mb-3"
+                 style="max-width: 160px;">
+
+            <h1 class="display-5 fw-bold mb-1">
+                JvCorMo
+            </h1>
+
+            <span class="text-secondary fs-4 fs-md-3">
+            &lt;Soluciones para la Web&gt;
+        </span>
+
+        </div>
+    </header>
+
+    <!-- SOBRE MI + CONTACTO -->
+    <section class=" container py-5 section-gradient">
+        <div class="row g-4">
+            <!-- SOBRE MÍ -->
+            <div class="col-md-6">
+                <div class="card bg-dark border-success h-100">
+                    <div class="card-body">
+                        <h2 class="card-title">Sobre mí</h2>
+                        <h6 class="card-subtitle text-secondary mb-3">
+                            Descripción corta
+                        </h6>
+                        <p class="card-text">
+                            Descripción
+                        </p>
+                    </div>
+                </div>
             </div>
-            <div>
-                <h1>JvCorMo &ltSoluciones para la Web&gt</h1>
+
+            <!-- CONTACTO -->
+            <div class="col-md-6">
+                <div class="card bg-dark border-success h-100">
+                    <div class="card-body">
+                        <h2 class="card-title">Contáctame</h2>
+                        <h6 class="card-subtitle text-secondary mb-3">
+                            Descripción corta
+                        </h6>
+
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
+                                <i class="bi bi-envelope-fill text-secondary"></i>
+                                <span class="fw-semibold">Email:</span>
+                                <span>info@jvcormo.com</span>
+                            </li>
+                            <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
+                                <i class="bi bi-linkedin text-secondary"></i>
+                                <a href="" class="link-light text-decoration-none">
+                                    Linkedin
+                                </a>
+                            </li>
+                            <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
+                                <i class="bi bi-github text-secondary"></i>
+                                <a href="" class="link-light text-decoration-none">
+                                    Visita mi GitHub
+                                </a>
+                            </li>
+                            <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt text-secondary"></i>
+                                <a href="" class="link-light text-decoration-none">
+                                   C/ Mi nube azul todo es como lo he inventado, 48 - Bajo
+                                </a>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
             </div>
         </div>
-        <div>
-            <section>
-                <h2>Sobre mí</h2>
-                <h3>Descripción corta</h3>
-                <p>Descripción</p>
-            </section>
-            <section>
-                <h2>Contacta me</h2>
-                <h3>Descripción corta</h3>
-                <div>
-                    <ul>
-                        <li>
-                            <img src="" alt="Icon Email">
-                            <span>Email</span>
-                            <span>info@jvcormo.com</span>
-                        </li>
-                        <li>
-                            <img src="" alt="Icon Linkedin">
-                            <a href="">Linkedin</a>
-                        </li>
-                        <li>
-                            <img src="" alt="Icon GitHub">
-                            <a href="">Visita mi GitHub</a>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-        </div>
-        <div>
-            <section>
-                <div>
-                    <h2>Experiencia</h2>
-                    <h3>Descripción corta</h3>
-                </div>
-                <section>
-                    <!-- Elemento Iterable -->
-                    <h3>Empresa1</h3>
-                    <p>Puesto</p>
-                    <p>Descripción del puesto</p>
-                    <span>Fecha inicio</span>
-                    <span>Fecha fin</span>
-                </section>
-                <section>
-                    <!--
-                        Eliminar tras aplicar estilos e interacción
-                        Elemento solo visual para ordenamiento
-                    -->
-                    <h3>Empresa2</h3>
-                    <p>Puesto</p>
-                    <p>Descripción del puesto</p>
-                    <span>Fecha inicio</span>
-                    <span>Fecha fin</span>
-                </section>
-                <section>
-                    <!--
-                       Eliminar tras aplicar estilos e interacción
-                       Elemento solo visual para ordenamiento
-                   -->
-                    <h3>Empresa3</h3>
-                    <p>Puesto</p>
-                    <p>Descripción del puesto</p>
-                    <span>Fecha inicio</span>
-                    <span>Fecha fin</span>
-                </section>
-            </section>
-            <section>
-                <div>
-                    <h2>Estudios</h2>
-                    <h3>Descripción corta</h3>
-                </div>
-                <section>
-                    <!-- Elemento Iterable -->
-                    <h3>Título del estudio1</h3>
-                    <p>Institución</p>
-                    <p>Descripción del estudio</p>
-                    <span>Fecha inicio</span>
-                    <span>Fecha fin</span>
-                </section>
-                <section>
-                    <!--
-                       Eliminar tras aplicar estilos e interacción
-                       Elemento solo visual para ordenamiento
-                   -->
-                    <h3>Título del estudio2</h3>
-                    <p>Institución</p>
-                    <p>Descripción del estudio</p>
-                    <span>Fecha inicio</span>
-                    <span>Fecha fin</span>
-                </section>
-            </section>
-        </div>
-        <div>
-            <section>
-                <div>
-                    <h2>Proyectos</h2>
-                    <h3>Descripción corta</h3>
-                </div>
-                <section>
-                    <!-- Elemento Iterable -->
-                    <div>
-                        <img src="" alt="Img Proyecto">
-                    </div>
-                    <div>
-                        <h3>Título del Proyecto</h3>
-                        <p>Descripción del estudio</p>
-                        <a href="">GitHub</a>
-                        <span>Fecha</span>
-                    </div>
-                </section>
-            </section>
-            <section>
-                <div>
-                    <h2>Tecnologías</h2>
-                    <h3>Descripción corta</h3>
-                </div>
-                <section>
-                    <div>
-                        <!-- Elemento Iterable -->
-                        <img src="" alt="Icon tegnología">
-                        <span>Nombre de tecnología</span>
-                    </div>
-                </section>
-            </section>
-        </div>
+    </section>
 
-    </div>
+    <!-- EXPERIENCIA -->
+    <section class="container py-5 section-gradient ">
+        <header class="mb-4">
+            <h2>Experiencia</h2>
+            <h6 class="text-secondary">Descripción corta</h6>
+        </header>
 
+        <!-- Elemento Iterable -->
+        <div class="card bg-dark border-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Empresa 1</h5>
+                <p class="fw-semibold mb-1">Puesto</p>
+                <p class="card-text">
+                    Descripción del puesto
+                </p>
+                <span class="badge bg-secondary">Fecha inicio</span>
+                <span class="badge bg-secondary">Fecha fin</span>
+            </div>
+        </div>
+    </section>
 
+    <!-- ESTUDIOS -->
+    <section class="container py-5 section-gradient">
+        <header class="mb-4">
+            <h2>Estudios</h2>
+            <h6 class="text-secondary">Descripción corta</h6>
+        </header>
+
+        <!-- Elemento Iterable -->
+        <div class="card bg-dark border-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Título del estudio</h5>
+                <p class="fw-semibold mb-1">Institución</p>
+                <p class="card-text">
+                    Descripción del estudio
+                </p>
+                <span class="badge bg-secondary">Fecha inicio</span>
+                <span class="badge bg-secondary">Fecha fin</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="container py-5 section-gradient">
+        <header class="mb-4">
+            <h2>Proyectos</h2>
+            <h6 class="text-secondary">Descripción corta</h6>
+        </header>
+
+        <div class="row g-4">
+            <!-- Elemento Iterable / Card -->
+            <div class="col-md-4">
+                <div class="card bg-dark border-success h-100">
+                    <img src="" class="card-img-top" alt="Img Proyecto">
+                    <div class="card-body">
+                        <h5 class="card-title ">Título del Proyecto</h5>
+                        <p class="card-text">
+                            Descripción del proyecto
+                        </p>
+                        <a href="" class="btn btn-outline-light btn-sm">
+                            GitHub
+                        </a>
+                    </div>
+                    <div class="card-footer text-secondary">
+                        Fecha
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGÍAS -->
+    <section class="container py-5 border-purple my-3 ">
+        <header class="mb-4">
+            <h2>Tecnologías</h2>
+            <h6 class="text-secondary">Descripción corta</h6>
+        </header>
+
+        <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
+            <!-- Elemento Iterable -->
+            <div class="col">
+                <div class="border border-success rounded p-3 h-100">
+                    <img src="" alt="Icon tecnología" class="mb-2" width="25">
+                    <div class="small">Nombre de tecnología</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
 

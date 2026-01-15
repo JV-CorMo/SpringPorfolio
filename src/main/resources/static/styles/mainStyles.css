@@ -27,10 +27,20 @@
 /*-- END FONT FAMILY --*/
 /* ||||||||||||||||||| */
 
-body{
-    color: floralwhite;
+/*-- Styles Body Main --*/
+/* ******************** */
+.section-gradient {
+    background: linear-gradient(90deg, #343a40, #6f42c1, #343a40);
 }
 
+.border-purple {
+    border: 2px solid #6f42c1; /* morado */
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/*-- END Styles Body Main --*/
+/* ||||||||||||||||||| */
 
 /*-- STYLE FOOTER --*/
 /* **************** */
