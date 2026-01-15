@@ -1,26 +1,57 @@
 <div xmlns:ht="http://www.thymeleaf.org" ht:fragment="header">
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <div class="container-fluid">
 
-    <div>
-        <a href="">
-            <!-- Introducir un Logo -->
-            <span>JvCorMo</span>
-            <span>Soluciones para la web</span>
-        </a>
-    </div>
+                <a class="navbar-brand" href="#">
+                    <span>JvCorMo</span>
+                    <span>Soluciones para la web</span>
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarColor02"
+                        aria-controls="navbarColor02"
+                        aria-expanded="false"
+                        aria-label="Cambiar navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-    <nav>
-        <div>
-            <ul>
-                <li><a href="">Sobre mí</a></li>
-                <li><a href="">Proyectos</a></li>
-                <li><a href="">Estudios</a></li>
-                <li><a href="">Experiencia</a></li>
-                <li><a href="">Tecnológias</a></li>
-            </ul>
-        </div>
-        <div>
-            <a href="">Área Personal</a>
+            <div class="collapse navbar-collapse" id="navbarColor02">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Sobre mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Estudios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Experiencia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Tecnológias</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           data-bs-toggle="dropdown"
+                           href="#" role="button"
+                           aria-haspopup="true"
+                           aria-expanded="false">Área Personal</a>
+                        <div class="dropdown-menu dropdown-menu-end p-4" style="min-width: 250px">
+                            <div class="mb-3">
+                                <label for="inputPassword" class="form-label">Contraseña</label>
+                                <input type="password" id="inputPassword" class="form-control" aria-describedby="passwordHelpBlock">
+                                <div id="passwordHelpBlock" class="form-text">
+                                    Tu contraseña debe tener entre 8 y 20 caracteres.
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
-
 </div>
