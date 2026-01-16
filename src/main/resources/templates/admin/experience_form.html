@@ -1,0 +1,55 @@
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <!-- Experiencia -->
+    <h2 class="p-4 border-bottom">Experiencia</h2>
+    <div class="p-5">
+        <form>
+            <div>
+                <div class="mb-3">
+                    <label for="expId" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="expId" placeholder="ID">
+                </div>
+                <div class="mb-3">
+                    <label for="descCortaExp" class="form-label">Descripción corta</label>
+                    <input type="text" class="form-control" id="descCortaExp" placeholder="Ej: Desarrollador">
+                </div>
+                <div class="mb-3">
+                    <label for="nombreEmpresa" class="form-label">Nombre empresa</label>
+                    <input type="text" class="form-control" id="nombreEmpresa" placeholder="Empresa">
+                </div>
+                <div class="mb-3">
+                    <label for="puesto" class="form-label">Puesto</label>
+                    <input type="text" class="form-control" id="puesto" placeholder="Puesto">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="descExp" class="form-label">Descripción experiencia</label>
+                <textarea class="form-control" id="descExp" rows="3"></textarea>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="fechaInicioExp" class="form-label">Fecha inicio</label>
+                    <input type="date" class="form-control" id="fechaInicioExp">
+                </div>
+                <div class="col-md-6">
+                    <label for="fechaFinExp" class="form-label">Fecha fin</label>
+                    <input type="date" class="form-control" id="fechaFinExp">
+                </div>
+            </div>
+
+            <!-- Botones CRUD -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-primary me-2">Buscar</button>
+                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-warning">Modificar</button>
+            </div>
+
+            <!-- Notificación -->
+            <div class="alert alert-success mt-3 d-none" id="accionExp">
+                Acción realizada correctamente.
+            </div>
+        </form>
+    </div>
+</section>

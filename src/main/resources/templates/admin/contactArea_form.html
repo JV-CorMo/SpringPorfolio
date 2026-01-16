@@ -1,0 +1,29 @@
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <!-- Área de contacto -->
+    <h2 class="p-4 border-bottom">Área de contacto</h2>
+    <div class="p-5">
+        <form>
+            <div class="mb-3">
+                <label for="campoNuevo" class="form-label">Campo nuevo</label>
+                <input type="text" class="form-control" id="campoNuevo" placeholder="Nombre del campo">
+            </div>
+            <div class="mb-3">
+                <label for="iconContact" class="form-label">Icono</label>
+                <input type="file" class="form-control" id="iconContact">
+            </div>
+
+            <!-- Botones CRUD -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-primary me-2">Buscar</button>
+                <button type="button" class="btn btn-outline-warning me-2">Modificar</button>
+                <button type="button" class="btn btn-outline-danger ">Eliminar</button>
+            </div>
+
+            <!-- Notificación -->
+            <div class="alert alert-success mt-3 d-none" id="accionContacto">
+                Acción realizada correctamente.
+            </div>
+        </form>
+    </div>
+</section>

@@ -1,8 +1,58 @@
-<!--
-    > Campos formulario.
-        - nombre
-        - descripción
-        - git url
-        - img url
-        - fecha
--->
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <!-- Proyectos -->
+    <h2 class="p-4 border-bottom">Proyectos</h2>
+    <div class="p-5">
+        <form>
+            <div>
+                <div class="mb-3">
+                    <label for="proyId" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="proyId">
+                </div>
+                <div class="mb-3">
+                    <label for="nombreProyecto" class="form-label">Nombre proyecto</label>
+                    <input type="text" class="form-control" id="nombreProyecto">
+                </div>
+                <div class="mb-3">
+                    <label for="descCortaProy" class="form-label">Descripción corta</label>
+                    <input type="text" class="form-control" id="descCortaProy">
+                </div>
+                <div class="mb-3">
+                    <label for="nombreTituloProy" class="form-label">Nombre título</label>
+                    <input type="text" class="form-control" id="nombreTituloProy">
+                </div>
+                <div class="mb-3">
+                    <label for="fechaProy" class="form-label">Fecha</label>
+                    <input type="date" class="form-control" id="fechaProy">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="descProy" class="form-label">Descripción proyecto</label>
+                <textarea class="form-control" id="descProy" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="referenciaProy" class="form-label">Referencia GitHub</label>
+                <input type="text" class="form-control" id="referenciaProy">
+            </div>
+
+            <div class="mb-3">
+                <label for="imagenProy" class="form-label">Imagen</label>
+                <input type="file" class="form-control" id="imagenProy">
+            </div>
+
+            <!-- Botones CRUD -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-primary me-2">Buscar</button>
+                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-warning">Modificar</button>
+            </div>
+
+            <!-- Notificación -->
+            <div class="alert alert-success mt-3 d-none" id="accionProy">
+                Acción realizada correctamente.
+            </div>
+        </form>
+    </div>
+</section>

@@ -1,8 +1,56 @@
-<!--
-    > Campos para el formulario.
-        - titulo
-        - instituto ( centro )
-        - descripción
-        - fecha inicio
-        - fecha fin ( puede ser NULL )
--->
+
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <h2 class="p-4 border-bottom">Estudios</h2>
+    <div class="p-5">
+        <form>
+            <div>
+                <div class="mb-3">
+                    <label for="estudioId" class="form-label">ID</label>
+                    <input type="text" class="form-control border" id="estudioId" placeholder="ID">
+                </div>
+                <div class="mb-3">
+                    <label for="descripcionCorta" class="form-label">Descripción corta</label>
+                    <input type="text" class="form-control" id="descripcionCorta" placeholder="Ej: Licenciatura">
+                </div>
+                <div class="mb-3">
+                    <label for="nombreTitulo" class="form-label">Nombre título</label>
+                    <input type="text" class="form-control" id="nombreTitulo" placeholder="Nombre título">
+                </div>
+                <div class="mb-3">
+                    <label for="institucion" class="form-label">Institución</label>
+                    <input type="text" class="form-control" id="institucion" placeholder="Institución">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcionEstudio" class="form-label">Descripción estudio</label>
+                <textarea class="form-control" id="descripcionEstudio" rows="3"
+                          placeholder="Detalles del estudio"></textarea>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="fechaInicio" class="form-label">Fecha inicio</label>
+                    <input type="date" class="form-control" id="fechaInicio">
+                </div>
+                <div class="col-md-6">
+                    <label for="fechaFin" class="form-label">Fecha fin</label>
+                    <input type="date" class="form-control" id="fechaFin">
+                </div>
+            </div>
+
+            <!-- Botones CRUD -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-primary me-2">Buscar</button>
+                <button type="button" class="btn btn-outline-warning me-2">Modificar</button>
+                <button type="button" class="btn btn-outline-danger">Eliminar</button>
+            </div>
+
+            <!-- Notificación de acción cumplida -->
+            <div class="alert alert-success mt-3 d-none" id="accionEstudio">
+                Acción realizada correctamente.
+            </div>
+        </form>
+    </div>
+</section>

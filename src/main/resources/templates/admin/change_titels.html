@@ -1,6 +1,28 @@
-<section>
-    <h2>Cambio de títulos</h2>
-    <div>
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <!-- Cambio de títulos -->
+    <h2 class="p-4 border-bottom">Cambio de títulos</h2>
+    <div class="p-5">
+        <form>
+            <div class="mb-3">
+                <label for="tituloPrincipal" class="form-label">Título principal</label>
+                <input type="text" class="form-control" id="tituloPrincipal">
+            </div>
+            <div class="mb-3">
+                <label for="subTitulo" class="form-label">Subtítulo</label>
+                <input type="text" class="form-control" id="subTitulo">
+            </div>
 
+            <!-- Botones -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-warning">Modificar</button>
+            </div>
+
+            <!-- Notificación -->
+            <div class="alert alert-success mt-3 d-none" id="accionTitulos">
+                Acción realizada correctamente.
+            </div>
+        </form>
     </div>
 </section>

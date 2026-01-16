@@ -1,9 +1,33 @@
-<!--
-    > Información personal.
-        - nombre
-        - descripción ( presentación )
-        - foto url
-        - email
-        - linkedin url
-        - github url
--->
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+    <!-- Sobre mí -->
+    <h2 class="p-4 border-bottom">Sobre mí</h2>
+    <div class="p-5">
+        <form>
+            <div class="mb-3">
+                <label for="descCorta" class="form-label">Descripción corta</label>
+                <input type="text" class="form-control" id="descCorta" placeholder="Ej: Desarrollador Full Stack">
+            </div>
+            <div class="mb-3">
+                <label for="descGeneral" class="form-label">Descripción general</label>
+                <textarea class="form-control" id="descGeneral" rows="4"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="imagenUser" class="form-label">Imagen perfil</label>
+                <input type="file" class="form-control" id="imagenUser">
+            </div>
+
+            <!-- Botones -->
+            <div class="mt-5 d-flex justify-content-center">
+                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
+                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
+                <button type="button" class="btn btn-outline-warning">Modificar</button>
+            </div>
+
+            <!-- Notificación -->
+            <div class="alert alert-success mt-3 d-none" id="accionSobreMi">
+                Acción realizada correctamente.
+            </div>
+        </form>
+    </div>
+</section>
