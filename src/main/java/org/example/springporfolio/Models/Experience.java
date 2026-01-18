@@ -10,6 +10,7 @@ public class Experience {
     @Id
     @GeneratedValue( strategy = GenerationType.IDENTITY)
     private Long id;
+    private String empresa;
     private String puesto;
     private String descripcion;
 
@@ -25,6 +26,15 @@ public class Experience {
         this.id = id;
     }
 
+    // ------------------------------- *
+
+    public String getEmpresa( ) {
+        return empresa;
+    }
+
+    public void setEmpresa( String empresa ) {
+        this.empresa = empresa;
+    }
     public String getPuesto() {
         return puesto;
     }

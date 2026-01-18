@@ -11,7 +11,7 @@ public class Proyect {
     private Long id;
     private String nombre;
     private String descripcion;
-    private String githut_url;
+    private String github_url;
     private String imagen_url;
     @Column(nullable = false)
     private LocalDate fecha;
@@ -40,12 +40,12 @@ public class Proyect {
         this.descripcion = descripcion;
     }
 
-    public String getGithut_url( ) {
-        return githut_url;
+    public String getGithub_url( ) {
+        return github_url;
     }
 
-    public void setGithut_url( String githut_url ) {
-        this.githut_url = githut_url;
+    public void setGithub_url( String github_url ) {
+        this.github_url = github_url;
     }
 
     public String getImagen_url( ) {

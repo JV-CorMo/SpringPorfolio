@@ -12,8 +12,11 @@ public class InfoService {
     @Autowired
     private InfoRepository infoRepository;
 
-    public List<Info> getAllInfo() {
-        return infoRepository.findAll();
+    public Info getAllInfo() {
+        return infoRepository.findAll()
+                             .stream()
+                             .findFirst()
+                             .orElse(null);
     }
     public Info getInfoId(Long id) {
         return infoRepository.findById( id ).orElse( null );

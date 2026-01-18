@@ -1,4 +1,4 @@
-<div xmlns:ht="http://www.thymeleaf.org" ht:fragment="main" class=" bg-dark text-light py-3" data-bs-theme="dark">
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="main" class=" bg-dark text-light py-3" data-bs-theme="dark">
 
     <!-- HERO / PRESENTACIÓN -->
     <header class="container py-5">
@@ -25,14 +25,12 @@
             <!-- SOBRE MÍ -->
             <div class="col-md-6">
                 <div class="card bg-dark border-success h-100">
-                    <div id="sobremi" class="card-body">
+                    <div id="sobremi" class="card-body" >
                         <h2 class="card-title">Sobre mí</h2>
                         <h6 class="card-subtitle text-secondary mb-3">
                             Descripción corta
                         </h6>
-                        <p class="card-text">
-                            Descripción
-                        </p>
+                        <p class="card-text" th:text="${info.descripcion}">Descripción</p>
                     </div>
                 </div>
             </div>
@@ -50,23 +48,23 @@
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-envelope-fill text-secondary"></i>
                                 <span class="fw-semibold">Email:</span>
-                                <span>info@jvcormo.com</span>
+                                <span th:text="${info.email}">info@jvcormo.com</span>
                             </li>
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-linkedin text-secondary"></i>
-                                <a href="" class="link-light text-decoration-none">
+                                <a th:href="${info.linkedin}" class="link-light text-decoration-none" target="_blank">
                                     Linkedin
                                 </a>
                             </li>
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-github text-secondary"></i>
-                                <a href="" class="link-light text-decoration-none">
+                                <a th:href="${info.github}" class="link-light text-decoration-none" target="_blank">
                                     Visita mi GitHub
                                 </a>
                             </li>
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-geo-alt text-secondary"></i>
-                                <a href="" class="link-light text-decoration-none">
+                                <a href="#" class="link-light text-decoration-none" target="_blank">
                                    C/ Mi nube azul todo es como lo he inventado, 48 - Bajo
                                 </a>
                             </li>
@@ -84,17 +82,14 @@
             <h2>Experiencia</h2>
             <h6 class="text-secondary">Descripción corta</h6>
         </header>
-
         <!-- Elemento Iterable -->
-        <div class="card bg-dark border-success mb-3">
+        <div th:each="exp : ${experiencias}" class="card bg-dark border-success mb-3">
             <div class="card-body">
-                <h5 class="card-title">Empresa 1</h5>
-                <p class="fw-semibold mb-1">Puesto</p>
-                <p class="card-text">
-                    Descripción del puesto
-                </p>
-                <span class="badge bg-secondary">Fecha inicio</span>
-                <span class="badge bg-secondary">Fecha fin</span>
+                <h5 class="card-title" th:text="${exp.empresa}">Empresa 1</h5>
+                <p class="fw-semibold mb-1" th:text="${exp.puesto}">Puesto</p>
+                <p class="card-text" th:text="${exp.descripcion}">Descripción del puesto</p>
+                <span class="badge bg-secondary" th:text="${exp.fecha_inicio}">Fecha inicio</span>
+                <span class="badge bg-secondary" th:text="${exp.fecha_fin}">Fecha fin</span>
             </div>
         </div>
     </section>
@@ -107,15 +102,15 @@
         </header>
 
         <!-- Elemento Iterable -->
-        <div class="card bg-dark border-success mb-3">
+        <div class="card bg-dark border-success mb-3" th:each="study : ${estudios}">
             <div class="card-body">
-                <h5 class="card-title">Título del estudio</h5>
-                <p class="fw-semibold mb-1">Institución</p>
-                <p class="card-text">
+                <h5 class="card-title" th:text="${study.titulo}">Título del estudio</h5>
+                <p class="fw-semibold mb-1" th:text="${study.institucion}">Institución</p>
+                <p class="card-text" th:text="${study.descripcion}">
                     Descripción del estudio
                 </p>
-                <span class="badge bg-secondary">Fecha inicio</span>
-                <span class="badge bg-secondary">Fecha fin</span>
+                <span class="badge bg-secondary" th:text="${study.fecha_inicio}">Fecha inicio</span>
+                <span class="badge bg-secondary" th:text="${study.fecha_fin}">Fecha fin</span>
             </div>
         </div>
     </section>
@@ -130,18 +125,18 @@
         <div class="row g-4">
             <!-- Elemento Iterable / Card -->
             <div class="col-md-4">
-                <div class="card bg-dark border-success h-100">
-                    <img src="" class="card-img-top" alt="Img Proyecto">
+                <div class="card bg-dark border-success h-100" th:each="proy : ${proyectos}">
+                    <img th:src="${proy.imagen_url}" src="" class="card-img-top" alt="Img Proyecto">
                     <div class="card-body">
-                        <h5 class="card-title ">Título del Proyecto</h5>
-                        <p class="card-text">
+                        <h5 class="card-title" th:text="${proy.nombre}">Título del Proyecto</h5>
+                        <p class="card-text" th:text="${proy.descripcion}">
                             Descripción del proyecto
                         </p>
-                        <a href="" class="btn btn-outline-light btn-sm">
+                        <a th:href="${proy.github_url}" class="btn btn-outline-light btn-sm" target="_blank">
                             GitHub
                         </a>
                     </div>
-                    <div class="card-footer text-secondary">
+                    <div class="card-footer text-secondary" th:text="${proy.fecha}">
                         Fecha
                     </div>
                 </div>
@@ -158,10 +153,10 @@
 
         <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
             <!-- Elemento Iterable -->
-            <div class="col">
+            <div class="col" th:each="tec : ${lenguages}">
                 <div class="border border-success rounded p-3 h-100">
-                    <img src="" alt="Icon tecnología" class="mb-2" width="25">
-                    <div class="small">Nombre de tecnología</div>
+                    <img th:src="${tec.icon_url}" alt="Icon tecnología" class="mb-2" width="25">
+                    <div class="small" th:each="${tec.nombre}">Nombre de tecnología</div>
                 </div>
             </div>
         </div>
