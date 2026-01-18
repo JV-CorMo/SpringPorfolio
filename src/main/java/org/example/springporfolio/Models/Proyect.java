@@ -1,5 +1,7 @@
 package org.example.springporfolio.Models;
+
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -12,9 +14,14 @@ public class Proyect {
     private String nombre;
     private String descripcion;
     private String github_url;
+    @Column(name = "imagen_url")
     private String imagen_url;
-    @Column(nullable = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha;
+
+    public Proyect() {
+        super();
+    }
 
     public Long getId( ) {
         return id;

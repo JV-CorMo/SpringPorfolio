@@ -1,4 +1,4 @@
-<aside class="coll-12 col-md-3 bg-body-tertiary p-2 border ">
+<aside xmlns:th="http://www.thymeleaf.org" th:admin="nav_aside_admi" class="coll-12 col-md-3 bg-body-tertiary p-2 border ">
     <!-- Barra lateral de navegación  -->
     <!-- Tiene que ocupar el 20 porciento de ancho -->
     <!-- En responsive menú hamburgesa -->
@@ -17,8 +17,14 @@
                          data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de elementos</h3>
-                            <ul>
-                                <li><a href="">Sobre mí</a></li>
+                            <ul >
+                                <li>
+                                    <span
+                                        th:if="${info.descripcion != null and info.descripcion_corta != null}"
+                                        th:text="'El Id ( ' + ${info.id} + ' ) tiene descripciones publicadas.'"
+                                    ></span>
+
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -35,7 +41,7 @@
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de elementos</h3>
                             <ul>
-                                <li><a href="">Titulo</a></li>
+                                <li><a href="">Titulo Prueba</a></li>
                             </ul>
                         </div>
                     </div>
@@ -52,8 +58,8 @@
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de elementos</h3>
                             <ul>
-                                <li><a href="">Elemento X 1</a></li>
-                                <li><a href="">Elemento X 2</a></li>
+                                <li><a href="">Elementos</a></li>
+                                <li><a href="">Elementos</a></li>
                             </ul>
                         </div>
                     </div>
@@ -69,9 +75,19 @@
                          data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de experiencia</h3>
-                            <ul>
-                                <li><a href="">Experiencia X 1</a></li>
-                                <li><a href="">Experiencia X 2</a></li>
+                            <ul class="list-group">
+                                <li class="list-grup-iten d-flex justify-content-between align-itens-center"
+                                    th:each="experi : ${experiences}">
+                                    <div>
+                                        <p>Nombre: <span th:text="${experi.puesto}"></span></p>
+                                        <p>ID: <span th:text="${experi.id}"></span></p>
+                                        <a th:href="@{/admin/experiencia/editar/{id}(id=${experi.id})}"
+                                           class="btn btn-outline-warning btn-sm me-2>">Editar</a>
+                                        <a th:href="@{/admin/experiencia/eliminar/{id}(id=${experi.id})}"
+                                           class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                    </div>
+                                    <hr class="my-3 border-dark">
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -87,9 +103,19 @@
                          data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de estudios</h3>
-                            <ul>
-                                <li><a href="">Estudio X 1</a></li>
-                                <li><a href="">Estudio X 2</a></li>
+                            <ul class="list-group">
+                                <li class="list-grup-iten d-flex justify-content-between align-itens-center"
+                                    th:each="std : ${studies}">
+                                    <div>
+                                        <p>Nombre: <span th:text="${std.titulo}"></span></p>
+                                        <p>ID: <span th:text="${std.id}"></span></p>
+                                        <a th:href="@{/admin/estudios/editar/{id}(id=${std.id})}"
+                                           class="btn btn-outline-warning btn-sm me-2>">Editar</a>
+                                        <a th:href="@{/admin/estudios/eliminar/{id}(id=${std.id})}"
+                                           class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                    </div>
+                                    <hr class="my-3 border-dark">
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -105,10 +131,21 @@
                          data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de proyectos</h3>
-                            <ul>
-                                <li><a href="">Proyecto X 1</a></li>
-                                <li><a href="">Proyecto X 2</a></li>
-                            </ul>
+                           <ul class="list-group">
+                               <li class="list-grup-iten d-flex justify-content-between align-itens-center"
+                               th:each="proy : ${proyects}">
+                                   <div>
+                                       <p>Nombre: <span th:text="${proy.nombre}"></span></p>
+                                       <p>ID: <span th:text="${proy.id}"></span></p>
+                                       <p>Fecha: <span th:text="${proy.fecha}"></span></p>
+                                       <a th:href="@{/admin/proyectos/editar/{id}(id=${proy.id})}"
+                                          class="btn btn-outline-warning btn-sm me-2>">Editar</a>
+                                       <a th:href="@{/admin/proyectos/eliminar/{id}(id=${proy.id})}"
+                                          class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                   </div>
+                                   <hr class="my-3 border-dark">
+                               </li>
+                           </ul>
                         </div>
                     </div>
                 </div>

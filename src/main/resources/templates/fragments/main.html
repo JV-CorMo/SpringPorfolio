@@ -27,7 +27,7 @@
                 <div class="card bg-dark border-success h-100">
                     <div id="sobremi" class="card-body" >
                         <h2 class="card-title">Sobre mí</h2>
-                        <h6 class="card-subtitle text-secondary mb-3">
+                        <h6 class="card-subtitle text-secondary mb-3" th:text="${info.descripcion_corta}">
                             Descripción corta
                         </h6>
                         <p class="card-text" th:text="${info.descripcion}">Descripción</p>
@@ -124,9 +124,9 @@
 
         <div class="row g-4">
             <!-- Elemento Iterable / Card -->
-            <div class="col-md-4">
-                <div class="card bg-dark border-success h-100" th:each="proy : ${proyectos}">
-                    <img th:src="${proy.imagen_url}" src="" class="card-img-top" alt="Img Proyecto">
+            <div class="col-md-4" th:each="proy : ${proyectos}">
+                <div class="card bg-dark border-success h-100 d-flex flex-column" >
+                    <img th:src="@{${proy.imagen_url}}" class="card-img-top" alt="Img Proyecto" style="max-width: 100px">
                     <div class="card-body">
                         <h5 class="card-title" th:text="${proy.nombre}">Título del Proyecto</h5>
                         <p class="card-text" th:text="${proy.descripcion}">

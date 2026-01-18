@@ -1,52 +1,46 @@
-<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+<section class="card m-3 w-100 mx-auto" style="max-width: 900px;" xmlns:th="http://www.thymeleaf.org" th:admin="proyect_form">
     <!-- Proyectos -->
     <h2 class="p-4 border-bottom">Proyectos</h2>
     <div class="p-5">
-        <form>
+        <form th:action="@{/admin/proyectos/guardar}" th:object="${proyect}"  method="post" enctype="multipart/form-data">
             <div>
                 <div class="mb-3">
-                    <label for="proyId" class="form-label">ID</label>
-                    <input type="text" class="form-control" id="proyId">
+                    <label for="ids" class="form-label">ID</label>
+                    <input type="hidden" id="ids"  class="form-control" th:field="*{id}">
                 </div>
                 <div class="mb-3">
-                    <label for="nombreProyecto" class="form-label">Nombre proyecto</label>
-                    <input type="text" class="form-control" id="nombreProyecto">
+                    <label for="nombre"  class="form-label">Nombre proyecto</label>
+                    <input type="text" id="nombre" class="form-control" th:field="*{nombre}">
                 </div>
-                <div class="mb-3">
-                    <label for="descCortaProy" class="form-label">Descripción corta</label>
-                    <input type="text" class="form-control" id="descCortaProy">
-                </div>
-                <div class="mb-3">
-                    <label for="nombreTituloProy" class="form-label">Nombre título</label>
-                    <input type="text" class="form-control" id="nombreTituloProy">
-                </div>
+
                 <div class="mb-3">
                     <label for="fechaProy" class="form-label">Fecha</label>
-                    <input type="date" class="form-control" id="fechaProy">
+                    <input type="date" class="form-control" id="fechaProy" th:field="*{fecha}">
                 </div>
             </div>
 
             <div class="mb-3">
                 <label for="descProy" class="form-label">Descripción proyecto</label>
-                <textarea class="form-control" id="descProy" rows="3"></textarea>
+                <textarea class="form-control" id="descProy" rows="3" th:field="*{descripcion}"></textarea>
             </div>
 
             <div class="mb-3">
                 <label for="referenciaProy" class="form-label">Referencia GitHub</label>
-                <input type="text" class="form-control" id="referenciaProy">
+                <input type="text" class="form-control" id="referenciaProy" th:field="*{github_url}">
             </div>
 
             <div class="mb-3">
                 <label for="imagenProy" class="form-label">Imagen</label>
-                <input type="file" class="form-control" id="imagenProy">
+                <input type="file" name="imagen" class="form-control" id="imagenProy">
             </div>
 
             <!-- Botones CRUD -->
             <div class="mt-5 d-flex justify-content-center">
-                <button type="button" class="btn btn-outline-primary me-2">Buscar</button>
-                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
-                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
-                <button type="button" class="btn btn-outline-warning">Modificar</button>
+                <button
+                        type="submit"
+                        class="btn btn-outline-success me-2"
+                        th:text="${proyect.id != null ? 'Actualizar' : 'Añadir'}"
+                >Añadir</button>
             </div>
 
             <!-- Notificación -->

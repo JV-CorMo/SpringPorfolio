@@ -15,6 +15,7 @@ public class Info {
     private String foto_url;
     private String linkedin;
     private String github;
+    private String descripcion_corta;
 
     public Long getId() {
         return id;
@@ -59,4 +60,11 @@ public class Info {
         this.github = github;
     }
 
+    public String getDescripcion_corta( ) {
+        return descripcion_corta;
+    }
+
+    public void setDescripcion_corta( String descripcion_corta ) {
+        this.descripcion_corta = descripcion_corta;
+    }
 }
