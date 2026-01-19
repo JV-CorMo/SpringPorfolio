@@ -23,8 +23,8 @@
     </style>
 </head>
     <body>
-        <header th:include="fragments/header"></header>
-        <main   th:include="fragments/main"></main>
-        <footer th:include="fragments/footer"></footer>
+        <header th:insert="~{fragments/header}"></header>
+        <main   th:insert="~{fragments/main}"></main>
+        <footer th:insert="~{fragments/footer}"></footer>
     </body>
 </html>

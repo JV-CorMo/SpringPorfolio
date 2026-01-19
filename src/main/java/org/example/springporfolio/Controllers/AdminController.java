@@ -42,10 +42,19 @@ public class AdminController {
         model.addAttribute("lenguages", lenguages);
         model.addAttribute("info", infoService.getAllInfo());
 
-        model.addAttribute("proyect", new Proyect());
+
+        if (!model.containsAttribute("study")) {
+            model.addAttribute("study", new Study());
+        }
+        if (!model.containsAttribute("proyect")) {
+            model.addAttribute("proyect", new Proyect());
+        }
+
+      /*  model.addAttribute("proyect", new Proyect());
+        model.addAttribute("study", new Study());  */
 
 
-        return "admin/dashboard.html";
+        return "admin/dashboard";
 
     }
 }

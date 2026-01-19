@@ -24,7 +24,6 @@ public class ProyectController {
     private StudyService studyService;
     @Autowired
     private LenguageService lenguageService;
-
     @Autowired
     private InfoService infoService;
 

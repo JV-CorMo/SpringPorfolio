@@ -4,10 +4,10 @@
     <div class="p-5">
         <form th:action="@{/admin/proyectos/guardar}" th:object="${proyect}"  method="post" enctype="multipart/form-data">
             <div>
-                <div class="mb-3">
-                    <label for="ids" class="form-label">ID</label>
-                    <input type="hidden" id="ids"  class="form-control" th:field="*{id}">
-                </div>
+
+
+                    <input type="hidden" id="ids" th:field="*{id}">
+
                 <div class="mb-3">
                     <label for="nombre"  class="form-label">Nombre proyecto</label>
                     <input type="text" id="nombre" class="form-control" th:field="*{nombre}">

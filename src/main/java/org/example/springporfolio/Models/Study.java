@@ -1,5 +1,6 @@
 package org.example.springporfolio.Models;
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -13,10 +14,14 @@ public class Study {
     private String institucion;
     private String descripcion;
 
-    @Column(nullable = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha_inicio;
-
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha_fin;
+
+    public Study() {
+        super();
+    }
 
     public Long getId( ) {
         return id;
