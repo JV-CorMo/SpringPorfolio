@@ -1,7 +1,7 @@
 package org.example.springporfolio.Controllers;
 
-import org.example.springporfolio.Models.*;
-import org.example.springporfolio.Services.*;
+import org.example.springporfolio.Models.Proyect;
+import org.example.springporfolio.Services.ProyectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,26 +11,20 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 @Controller
-@RequestMapping("/admin/proyectos")
+@RequestMapping("/dashboard/proyectos")
 public class ProyectController {
 
     @Autowired
     private ProyectService proyectService;
-    @Autowired
-    private ExperienceService experienceService;
-    @Autowired
-    private StudyService studyService;
-    @Autowired
-    private LenguageService lenguageService;
-    @Autowired
-    private InfoService infoService;
-
 
     // CREAR / EDITAR
     @PostMapping("/guardar")
-    public String guardar( @ModelAttribute Proyect proyect, @RequestParam("imagen") MultipartFile imagen) {
+    public String guardar( @ModelAttribute("newProyect") Proyect proyect, @RequestParam("imagen") MultipartFile imagen) {
+
+
         if (!imagen.isEmpty()) {
             try {
                 // Carpeta dentro del proyecto donde se guardarán las imágenes
@@ -63,14 +57,14 @@ public class ProyectController {
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
 
-        model.addAttribute("experiences", experienceService.getAllExperience());
-        model.addAttribute("proyects", proyectService.getAllProyect());
-        model.addAttribute("studies", studyService.getAllStudies());
-        model.addAttribute("lenguages", lenguageService.getAllLanguage());
-        model.addAttribute("info", infoService.getAllInfo());
+        Proyect proyect = proyectService.getProyectId( id );
+        if (proyect == null) {
+            proyect = new Proyect();
 
-        model.addAttribute("proyect", proyectService.getProyectId(id));
+        }
+        model.addAttribute("newProyect", proyect);
         model.addAttribute("proyects", proyectService.getAllProyect());
+
 
         return "admin/dashboard";
     }

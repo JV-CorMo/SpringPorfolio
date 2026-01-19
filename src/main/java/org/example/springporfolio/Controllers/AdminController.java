@@ -28,31 +28,11 @@ public class AdminController {
     @RequestMapping("/dashboard")
     public String dashboard( Model  model) {
 
+        model.addAttribute( "newProyect", new Proyect() );
         // Obtengo todos los datos
-        List<Experience> experiences = experienceService.getAllExperience();
-        List<Proyect>       proyects = proyectService.getAllProyect();
-        List<Study>          studies = studyService.getAllStudies();
-        List<Lenguage>     lenguages = lenguageService.getAllLanguage();
+        List<Proyect> proyects = proyectService.getAllProyect();
 
-
-
-        model.addAttribute("experiences", experiences);
         model.addAttribute("proyects", proyects);
-        model.addAttribute("studies", studies);
-        model.addAttribute("lenguages", lenguages);
-        model.addAttribute("info", infoService.getAllInfo());
-
-
-        if (!model.containsAttribute("study")) {
-            model.addAttribute("study", new Study());
-        }
-        if (!model.containsAttribute("proyect")) {
-            model.addAttribute("proyect", new Proyect());
-        }
-
-      /*  model.addAttribute("proyect", new Proyect());
-        model.addAttribute("study", new Study());  */
-
 
         return "admin/dashboard";
 

@@ -1,4 +1,4 @@
-<aside xmlns:th="http://www.thymeleaf.org" th:admin="nav_aside_admi" class="coll-12 col-md-3 bg-body-tertiary p-2 border ">
+<aside xmlns:th="http://www.thymeleaf.org" data-admin="nav_aside_admi" class="coll-12 col-md-3 bg-body-tertiary p-2 border ">
     <!-- Barra lateral de navegación  -->
     <!-- Tiene que ocupar el 20 porciento de ancho -->
     <!-- En responsive menú hamburgesa -->
@@ -6,7 +6,8 @@
         <h2 class="fs-4 text-center text-light-emphasis mb-3" >Opciones</h2>
         <nav >
             <div class="accordion accordion-flush" id="accordionExample">
-                <div class="accordion-item">
+                <!-- Nav SOBRE MI -->
+                <!-- <div class="accordion-item">
                     <h2 class="accordion-header" id="headingOne">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
@@ -28,8 +29,9 @@
                             </ul>
                         </div>
                     </div>
-                </div>
-                <div class="accordion-item">
+                </div> -->
+                <!-- Nav TITULOS -->
+                <!-- <div class="accordion-item">
                     <h2 class="accordion-header" id="headingTwo">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
@@ -45,8 +47,9 @@
                             </ul>
                         </div>
                     </div>
-                </div>
-                <div class="accordion-item">
+                </div>  -->
+                <!-- Nav CONTACTO -->
+                <!-- <div class="accordion-item">
                     <h2 class="accordion-header" id="headingThree">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
@@ -63,8 +66,9 @@
                             </ul>
                         </div>
                     </div>
-                </div>
-                <div class="accordion-item">
+                </div> -->
+                <!-- Nav EXPERIENCIA -->
+                <!--    <div class="accordion-item">
                     <h2 class="accordion-header" id="headingFour">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
@@ -91,8 +95,9 @@
                             </ul>
                         </div>
                     </div>
-                </div>
-                <div class="accordion-item">
+                </div> -->
+                <!-- Nav ESTUDIOS -->
+                <!--  <div class="accordion-item">
                     <h2 class="accordion-header" id="headingFire">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseFire" aria-expanded="false" aria-controls="collapseFire">
@@ -119,7 +124,8 @@
                             </ul>
                         </div>
                     </div>
-                </div>
+                </div> -->
+                <!-- Nav PROYECTOS -->
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingSix">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -131,17 +137,26 @@
                          data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de proyectos</h3>
-                           <ul class="list-group">
-                               <li class="list-grup-iten d-flex justify-content-between align-itens-center"
+                           <ul class="list-group ">
+                               <li class="list-grup-iten w-100 d-flex justify-content-between align-itens-center"
                                th:each="proy : ${proyects}">
-                                   <div>
-                                       <p>Nombre: <span th:text="${proy.nombre}"></span></p>
-                                       <p>ID: <span th:text="${proy.id}"></span></p>
-                                       <p>Fecha: <span th:text="${proy.fecha}"></span></p>
-                                       <a th:href="@{/admin/proyectos/editar/{id}(id=${proy.id})}"
-                                          class="btn btn-outline-warning btn-sm me-2">Editar</a>
-                                       <a th:href="@{/admin/proyectos/eliminar/{id}(id=${proy.id})}"
-                                          class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                   <div class=" bg-light-subtle p-2 my-1 w-100">
+                                       <span>Nombre:
+                                           <span th:text="${proy.nombre}"></span>
+                                       </span>
+                                       <span class="ms-2 d-block">
+                                           ID:
+                                           <span th:text="${proy.id}"></span>
+                                           <span class="ms-2 even-row-color">Fecha:
+                                               <span th:text="${proy.fecha}"></span>
+                                           </span>
+                                       </span>
+                                       <div class="d-flex justify-content-center my-3">
+                                          <a th:href="@{/dashboard/proyectos/editar/{id}(id=${proy.id})}"
+                                             class="btn btn-outline-warning btn-sm me-2">Editar</a>
+                                          <a th:href="@{/dashboard/proyectos/eliminar/{id}(id=${proy.id})}"
+                                             class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                       </div>
                                    </div>
                                    <hr class="my-3 border-dark">
                                </li>
