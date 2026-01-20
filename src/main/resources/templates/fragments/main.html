@@ -100,7 +100,6 @@
             <h2>Estudios</h2>
             <h6 class="text-secondary">Descripción corta</h6>
         </header>
-
         <!-- Elemento Iterable -->
         <div class="card bg-dark border-success mb-3" th:each="study : ${estudios}">
             <div class="card-body">
@@ -126,7 +125,7 @@
             <!-- Elemento Iterable / Card -->
             <div class="col-md-4" th:each="proy : ${proyectos}">
                 <div class="card bg-dark border-success h-100 d-flex flex-column" >
-                    <img th:src="@{${proy.imagen_url}}" class="card-img-top" alt="Img Proyecto" style="max-width: 100px">
+                    <img th:src="${proy.imagen_url}" class="card-img-top" alt="Img Proyecto" style="max-width: 100px">
                     <div class="card-body">
                         <h5 class="card-title" th:text="${proy.nombre}">Título del Proyecto</h5>
                         <p class="card-text" th:text="${proy.descripcion}">
@@ -153,10 +152,10 @@
 
         <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
             <!-- Elemento Iterable -->
-            <div class="col" th:each="tec : ${lenguages}">
-                <div class="border border-success rounded p-3 h-100">
-                    <img th:src="${tec.icon_url}" alt="Icon tecnología" class="mb-2" width="25">
-                    <div class="small" th:each="${tec.nombre}">Nombre de tecnología</div>
+            <div class="col p-1 w-auto" th:each="leng : ${lenguages}">
+                <div class="border border-success rounded p-2 d-flex align-items-center m-0">
+                    <img th:src="${leng.icono_url}" alt="Icon tecnología" class="ms-2" width="25">
+                    <p class="small m-2" th:text="${leng.nombre}">Nombre de tecnología</p>
                 </div>
             </div>
         </div>

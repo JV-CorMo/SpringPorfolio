@@ -68,7 +68,7 @@
                     </div>
                 </div> -->
                 <!-- Nav EXPERIENCIA -->
-                <!--    <div class="accordion-item">
+                <div class="accordion-item">
                     <h2 class="accordion-header" id="headingFour">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
@@ -80,24 +80,31 @@
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de experiencia</h3>
                             <ul class="list-group">
-                                <li class="list-grup-iten d-flex justify-content-between align-itens-center"
-                                    th:each="experi : ${experiences}">
-                                    <div>
-                                        <p>Nombre: <span th:text="${experi.puesto}"></span></p>
-                                        <p>ID: <span th:text="${experi.id}"></span></p>
-                                        <a th:href="@{/admin/experiencia/editar/{id}(id=${experi.id})}"
-                                           class="btn btn-outline-warning btn-sm me-2">Editar</a>
-                                        <a th:href="@{/admin/experiencia/eliminar/{id}(id=${experi.id})}"
-                                           class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                <li class="list-grup-iten w-100 d-flex justify-content-between align-itens-center"
+                                    th:each="exper : ${experiences}">
+                                    <div class=" bg-light-subtle p-2 my-1 w-100">
+                                       <span>Nombre:
+                                           <span th:text="${exper.empresa}"></span>
+                                       </span>
+                                        <span class="ms-2 d-block">
+                                           ID:
+                                           <span th:text="${exper.id}"></span>
+                                       </span>
+                                        <div class="d-flex justify-content-center my-3">
+                                            <a th:href="@{/dashboard/experiencia/editar/{id}(id=${exper.id})}"
+                                               class="btn btn-outline-warning btn-sm me-2">Editar</a>
+                                            <a th:href="@{/dashboard/experiencia/eliminar/{id}(id=${exper.id})}"
+                                               class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                        </div>
                                     </div>
                                     <hr class="my-3 border-dark">
                                 </li>
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
                 <!-- Nav ESTUDIOS -->
-                <!--  <div class="accordion-item">
+                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingFire">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseFire" aria-expanded="false" aria-controls="collapseFire">
@@ -109,22 +116,29 @@
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de estudios</h3>
                             <ul class="list-group">
-                                <li class="list-grup-iten d-flex justify-content-between align-itens-center"
-                                    th:each="stdy : ${studies}">
-                                    <div>
-                                        <p>Nombre: <span th:text="${stdy.titulo}"></span></p>
-                                        <p>ID: <span th:text="${stdy.id}"></span></p>
-                                        <a th:href="@{/admin/estudios/editar/{id}(id=${stdy.id})}"
-                                           class="btn btn-outline-warning btn-sm me-2">Editar</a>
-                                        <a th:href="@{/admin/estudios/eliminar/{id}(id=${stdy.id})}"
-                                           class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
-                                    </div>
-                                    <hr class="my-3 border-dark">
-                                </li>
+                                 <li class="list-grup-iten w-100 d-flex justify-content-between align-itens-center"
+                                     th:each="std : ${studies}">
+                                   <div class=" bg-light-subtle p-2 my-1 w-100">
+                                       <span>Nombre:
+                                           <span th:text="${std.titulo}"></span>
+                                       </span>
+                                       <span class="ms-2 d-block">
+                                           ID:
+                                           <span th:text="${std.id}"></span>
+                                       </span>
+                                       <div class="d-flex justify-content-center my-3">
+                                           <a th:href="@{/dashboard/estudios/editar/{id}(id=${std.id})}"
+                                             class="btn btn-outline-warning btn-sm me-2">Editar</a>
+                                           <a th:href="@{/dashboard/estudios/eliminar/{id}(id=${std.id})}"
+                                             class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                       </div>
+                                   </div>
+                                   <hr class="my-3 border-dark">
+                               </li>
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
                 <!-- Nav PROYECTOS -->
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingSix">
@@ -154,13 +168,49 @@
                                        <div class="d-flex justify-content-center my-3">
                                           <a th:href="@{/dashboard/proyectos/editar/{id}(id=${proy.id})}"
                                              class="btn btn-outline-warning btn-sm me-2">Editar</a>
-                                          <a th:href="@{/dashboard/proyectos/eliminar/{id}(id=${proy.id})}"
+                                           <a th:href="@{/dashboard/proyectos/eliminar/{id}(id=${proy.id})}"
                                              class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
                                        </div>
                                    </div>
                                    <hr class="my-3 border-dark">
                                </li>
                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Nav LENGUAJES -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingLeng">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseLeng" aria-expanded="false" aria-controls="collapseLeng">
+                            Tecnologías
+                        </button>
+                    </h2>
+                    <div id="collapseLeng" class="accordion-collapse collapse" aria-labelledby="headingLeng"
+                         data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <h3 class="fs-6 mb-2">Lista de lenguajes</h3>
+                            <ul class="list-group">
+                                <li class="list-grup-iten w-100 d-flex justify-content-between align-itens-center"
+                                    th:each="lengu : ${lenguages}">
+                                    <div class=" bg-light-subtle p-2 my-1 w-100">
+                                       <span>Nombre:
+                                           <span th:text="${lengu.nombre}"></span>
+                                       </span>
+                                        <span class="ms-2 d-block">
+                                           ID:
+                                           <span th:text="${lengu.id}"></span>
+                                       </span>
+                                        <div class="d-flex justify-content-center my-3">
+                                            <a th:href="@{/dashboard/lenguage/editar/{id}(id=${lengu.id})}"
+                                               class="btn btn-outline-warning btn-sm me-2">Editar</a>
+                                            <a th:href="@{/dashboard/lenguage/eliminar/{id}(id=${lengu.id})}"
+                                               class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                        </div>
+                                    </div>
+                                    <hr class="my-3 border-dark">
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>

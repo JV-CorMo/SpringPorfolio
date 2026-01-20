@@ -9,25 +9,21 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/admin/estudios")
+@RequestMapping("/dashboard/estudios")
 public class StudieController {
 
+    @Autowired
+    private StudyService studyService;
     @Autowired
     private ProyectService proyectService;
     @Autowired
     private ExperienceService experienceService;
     @Autowired
-    private StudyService studyService;
-    @Autowired
     private LenguageService lenguageService;
-
-    @Autowired
-    private InfoService infoService;
-
 
     // CREAR / EDITAR
     @PostMapping("/guardar")
-    public String guardar( @ModelAttribute Study study) {
+    public String guardar( @ModelAttribute("newStudy") Study study) {
 
         studyService.saveStudy( study );
         return "redirect:/dashboard";
@@ -36,18 +32,25 @@ public class StudieController {
     // EDITAR (cargar datos en el formulario)
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
-        // Esta parte del method debo refactorizar a un method común privado.
-        // Tipo nose, loadDashboard(model) o algo así. Evitará la duplicación??
-        // Esto para todos los controllers.
-        model.addAttribute( "experiences" , experienceService.getAllExperience());
+        Study study = studyService.getStudyId( id );
+        if (study == null) {
+            study = new Study();
+
+        }
+        model.addAttribute("newStudy", study);
+        model.addAttribute("studies", studyService.getAllStudies());
+
+
+        // Cargar nuevamente todos los modelos. ( Reconstruir todos los modelos )
+        model.addAttribute("newProyect", new Proyect());
         model.addAttribute("proyects", proyectService.getAllProyect());
-        model.addAttribute("studies", studyService.getAllStudies());
-        model.addAttribute("lenguages", lenguageService.getAllLanguage());
-        model.addAttribute("info", infoService.getAllInfo());
+        model.addAttribute( "newExperience", new Experience() );
+        model.addAttribute( "experiences", experienceService.getAllExperience() );
+        model.addAttribute( "newLenguage", new Lenguage() );
+        model.addAttribute( "lenguages", lenguageService.getAllLanguage());
 
-        model.addAttribute("study", studyService.getStudyId(id));
-        model.addAttribute("studies", studyService.getAllStudies());
 
+        // retorna la vista completa.
         return "admin/dashboard";
     }
 

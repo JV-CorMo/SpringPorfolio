@@ -1,8 +1,8 @@
 
-<section class="card m-3 w-100 mx-auto" style="max-width: 900px;" xmlns:th="http://www.thymeleaf.org" th:admin="study_form">
+<section data-admin="study_form" class="card m-3 w-100 mx-auto" style="max-width: 900px;" xmlns:th="http://www.thymeleaf.org" >
     <h2 class="p-4 border-bottom">Estudios</h2>
     <div class="p-5">
-        <form th:action="@{/admin/estudios/guardar}" th:object="${study}" method="post" enctype="multipart/form-data">
+        <form th:action="@{/dashboard/estudios/guardar}" th:object="${newStudy}" method="post" enctype="multipart/form-data">
             <div>
                 <input type="hidden" th:field="*{id}">
                 <div class="mb-3">
@@ -44,7 +44,7 @@
             <div class="mt-5 d-flex justify-content-center">
                 <button type="submit"
                         class="btn btn-outline-success me-2"
-                        th:text="${study.id != null ? 'Actualizar' : 'Añadir'}"
+                        th:text="${newStudy.id != null ? 'Actualizar' : 'Añadir'}"
                 >Añadir</button>
 
             </div>

@@ -9,7 +9,8 @@ public class Lenguage {
     @GeneratedValue( strategy = GenerationType.IDENTITY)
     private Long id;
     private String nombre;
-    private String icon_url;
+    @Column(name = "icono_url")
+    private String icono_url;
 
     public Long getId() {
         return id;
@@ -26,12 +27,12 @@ public class Lenguage {
         this.nombre = nombre;
     }
 
-    public String getIcon_url( ) {
-        return icon_url;
+    public String getIcono_url( ) {
+        return icono_url;
     }
 
-    public void setIcon_url( String icon_url ) {
-        this.icon_url = icon_url;
+    public void setIcono_url( String icon_url ) {
+        this.icono_url = icon_url;
     }
 
 }

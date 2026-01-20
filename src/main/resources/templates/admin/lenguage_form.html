@@ -1,22 +1,27 @@
-<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+
+
+
+<section data-admin="lenguage_form" class="card m-3 w-100 mx-auto" style="max-width: 900px;" xmlns:th="http://www.thymeleaf.org">
     <!-- Cambio de títulos -->
     <h2 class="p-4 border-bottom">Tecnologías</h2>
     <div class="p-5">
-        <form>
+        <form th:action="@{/dashboard/lenguage/guardar}"  th:object="${newLenguage}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
             <div class="mb-3">
                 <label for="tituloTecnologia" class="form-label">Tecnología</label>
-                <input type="text" class="form-control" id="tituloTecnologia">
+                <input type="text" class="form-control" id="tituloTecnologia" th:field="*{nombre}">
             </div>
             <div class="mb-3">
                 <label for="iconTecnology" class="form-label">Imagen Icono</label>
-                <input type="file" class="form-control" id="iconTecnology">
+                <input type="file" name="imagen" class="form-control" id="iconTecnology">
             </div>
 
             <!-- Botones -->
             <div class="mt-5 d-flex justify-content-center">
-                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
-                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
-                <button type="button" class="btn btn-outline-warning">Modificar</button>
+                <button type="submit"
+                        class="btn btn-outline-success me-2"
+                        th:text="${newLenguage.id != null ? 'Actualizar' : 'Añadir'}"
+                >Añadir</button>
             </div>
 
             <!-- Notificación -->
