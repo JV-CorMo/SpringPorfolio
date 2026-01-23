@@ -5,7 +5,11 @@
          >
     <!-- Proyectos -->
 
-    <h2 class="p-4 border-bottom">Proyectos</h2>
+    <h2 class="p-4 border-bottom d-flex justify-content-between align-items-center">
+        Proyectos
+        <span class="fs-6 fw-light text-end"
+              th:text="${newProyect.id != null ? 'Modificar proyecto': 'Agregar nuevo proyecto'}"></span>
+    </h2>
     <div class="p-5">
         <form th:action="@{/dashboard/proyectos/guardar}" th:object="${newProyect}" method="post" enctype="multipart/form-data">
             <div>

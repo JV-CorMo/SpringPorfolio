@@ -3,7 +3,11 @@
 
 <section data-admin="lenguage_form" class="card m-3 w-100 mx-auto" style="max-width: 900px;" xmlns:th="http://www.thymeleaf.org">
     <!-- Cambio de títulos -->
-    <h2 class="p-4 border-bottom">Tecnologías</h2>
+    <h2 class="p-4 border-bottom d-flex justify-content-between align-items-center">
+        Tecnologías
+        <span class="fs-6 fw-light text-end"
+              th:text="${newLenguage.id != null ? 'Modificar tecnoligía': 'Agregar nueva tecnología'}"></span>
+    </h2>
     <div class="p-5">
         <form th:action="@{/dashboard/lenguage/guardar}"  th:object="${newLenguage}" method="post" enctype="multipart/form-data">
             <input type="hidden" th:field="*{id}">

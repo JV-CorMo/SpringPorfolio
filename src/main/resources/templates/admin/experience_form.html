@@ -3,7 +3,11 @@
          style="max-width: 900px;"
          xmlns:th="http://www.thymeleaf.org">
     <!-- Experiencia -->
-    <h2 class="p-4 border-bottom">Experiencia</h2>
+    <h2 class="p-4 border-bottom d-flex justify-content-between align-items-center">
+        Experiencia
+        <span class="fs-6 fw-light text-end"
+              th:text="${newExperience.id != null ? 'Modificar estudio': 'Agregar nuevo estudio'}"></span>
+    </h2>
     <div class="p-5">
         <form th:action="@{/dashboard/experiencia/guardar}" th:object="${newExperience}" method="post" enctype="multipart/form-data">
             <div>

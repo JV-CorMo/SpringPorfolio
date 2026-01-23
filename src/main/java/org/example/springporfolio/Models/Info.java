@@ -16,6 +16,16 @@ public class Info {
     private String linkedin;
     private String github;
     private String descripcion_corta;
+    private String direccion;
+
+    public String getDireccion( ) {
+        return direccion;
+    }
+
+    public void setDireccion( String direccion ) {
+        this.direccion = direccion;
+    }
+
 
     public Long getId() {
         return id;
