@@ -12,11 +12,25 @@ public class Info {
     private String nombre;
     private String descripcion;
     private String email;
+    @Column(name = "foto_url")
     private String foto_url;
     private String linkedin;
     private String github;
     private String descripcion_corta;
     private String direccion;
+    private String descripcion_contacto;
+
+
+
+
+    public String getDescripcion_contacto( ) {
+        return descripcion_contacto;
+    }
+
+    public void setDescripcion_contacto( String descripcion_contacto ) {
+        this.descripcion_contacto = descripcion_contacto;
+    }
+
 
     public String getDireccion( ) {
         return direccion;

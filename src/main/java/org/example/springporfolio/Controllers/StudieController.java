@@ -20,6 +20,8 @@ public class StudieController {
     private ExperienceService experienceService;
     @Autowired
     private LenguageService lenguageService;
+    @Autowired
+    private InfoService infoService;
 
     // CREAR / EDITAR
     @PostMapping("/guardar")
@@ -48,7 +50,8 @@ public class StudieController {
         model.addAttribute( "experiences", experienceService.getAllExperience() );
         model.addAttribute( "newLenguage", new Lenguage() );
         model.addAttribute( "lenguages", lenguageService.getAllLanguage());
-
+        model.addAttribute("newInfo", new Info() );
+        model.addAttribute("infos", infoService.getAllInfo());
 
         // retorna la vista completa.
         return "admin/dashboard";

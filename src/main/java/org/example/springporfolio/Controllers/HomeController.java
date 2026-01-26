@@ -35,10 +35,10 @@ public class HomeController {
         List<Lenguage>      lenguages = lenguageService.getAllLanguage();
 
         model.addAttribute("experiencias", experiencias);
-        model.addAttribute("info", infoService.getAllInfo());
         model.addAttribute("estudios", studies);
         model.addAttribute("proyectos", proyects);
         model.addAttribute("lenguages", lenguages);
+        model.addAttribute("info", infoService.getAllInfo());
 
 
 

@@ -21,7 +21,7 @@
 
     <!-- SOBRE MI + CONTACTO -->
     <section class=" container py-5 section-gradient">
-        <div class="row g-4">
+        <div class="row g-4" th:each="info : ${info}">
             <!-- SOBRE MÍ -->
             <div class="col-md-6">
                 <div class="card bg-dark border-success h-100">
@@ -38,13 +38,14 @@
             <!-- CONTACTO -->
             <div class="col-md-6">
                 <div class="card bg-dark border-success h-100">
-                    <div class="card-body">
+                    <div class="card-body" >
                         <h2 class="card-title">Contáctame</h2>
-                        <h6 class="card-subtitle text-secondary mb-3">
+                        <h6 class="card-subtitle text-secondary mb-3"
+                            th:text="${info.descripcion_corta}">
                             Descripción corta
                         </h6>
 
-                        <ul class="list-group list-group-flush">
+                        <ul class="list-group list-group-flush" >
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-envelope-fill text-secondary"></i>
                                 <span class="fw-semibold">Email:</span>
@@ -64,7 +65,10 @@
                             </li>
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-geo-alt text-secondary"></i>
-                                <a href="#" class="link-light text-decoration-none" target="_blank">
+                                <a href="#"
+                                   class="link-light text-decoration-none"
+                                   target="_blank"
+                                   th:text="${info.direccion}">
                                    C/ Mi nube azul todo es como lo he inventado, 48 - Bajo
                                 </a>
                             </li>

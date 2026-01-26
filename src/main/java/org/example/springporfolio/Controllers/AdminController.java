@@ -8,6 +8,7 @@ import org.example.springporfolio.Models.*;
 import org.example.springporfolio.Services.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -35,6 +36,7 @@ public class AdminController {
          model.addAttribute( "newStudy", new Study() );
          model.addAttribute( "newExperience", new Experience() );
          model.addAttribute( "newLenguage", new Lenguage() );
+         model.addAttribute( "newInfo", new Info() );
       //   model.addAttribute( "newInfo", new Info() );
 
 
@@ -43,12 +45,14 @@ public class AdminController {
         List<Study> studies = studyService.getAllStudies();
         List<Experience> experiences = experienceService.getAllExperience();
         List<Lenguage> lenguages = lenguageService.getAllLanguage();
+        List<Info>  infos = infoService.getAllInfo();
 
         // Construye los modelos con los datoso.
         model.addAttribute("proyects", proyects);
         model.addAttribute("studies", studies);
         model.addAttribute("experiences", experiences);
         model.addAttribute("lenguages", lenguages);
+        model.addAttribute("infos", infos);
 
 
         return "admin/dashboard";

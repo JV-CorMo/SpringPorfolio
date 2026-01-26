@@ -7,7 +7,7 @@
         <nav >
             <div class="accordion accordion-flush" id="accordionExample">
                 <!-- Nav SOBRE MI -->
-                <!-- <div class="accordion-item">
+                <div class="accordion-item">
                     <h2 class="accordion-header" id="headingOne">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
@@ -19,17 +19,23 @@
                         <div class="accordion-body">
                             <h3 class="fs-6 mb-2">Lista de elementos</h3>
                             <ul >
-                                <li>
-                                    <span
-                                        th:if="${info.descripcion != null and info.descripcion_corta != null}"
-                                        th:text="'El Id ( ' + ${info.id} + ' ) tiene descripciones publicadas.'"
-                                    ></span>
+                                <li class="list-grup-iten w-100 d-flex justify-content-between align-itens-center"
+                                th:each="info : ${infos}">
+                                    <div class=" bg-light-subtle p-2 my-1 w-100">
+                                        <span>Puedes realizar cambios</span>
+                                        <div class="d-flex justify-content-center my-3">
+                                            <a th:href="@{/dashboard/info/editar/{id}(id=${info.id})}"
+                                               class="btn btn-outline-warning btn-sm me-2">Editar</a>
+                                            <a th:href="@{/dashboard/info/eliminar/{id}(id=${info.id})}"
+                                               class="btn btn-outline-danger btn-sm me-2">Eliminar</a>
+                                        </div>
 
+                                    </div>
                                 </li>
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
                 <!-- Nav TITULOS -->
                 <!-- <div class="accordion-item">
                     <h2 class="accordion-header" id="headingTwo">

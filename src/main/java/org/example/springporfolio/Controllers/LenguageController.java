@@ -1,13 +1,7 @@
 package org.example.springporfolio.Controllers;
 
-import org.example.springporfolio.Models.Experience;
-import org.example.springporfolio.Models.Lenguage;
-import org.example.springporfolio.Models.Proyect;
-import org.example.springporfolio.Models.Study;
-import org.example.springporfolio.Services.ExperienceService;
-import org.example.springporfolio.Services.LenguageService;
-import org.example.springporfolio.Services.ProyectService;
-import org.example.springporfolio.Services.StudyService;
+import org.example.springporfolio.Models.*;
+import org.example.springporfolio.Services.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,6 +24,8 @@ public class LenguageController {
     private ExperienceService experienceService;
     @Autowired
     private LenguageService lenguageService;
+    @Autowired
+    private InfoService infoService;
 
     // CREAR / EDITAR
     @PostMapping("/guardar")
@@ -82,6 +78,8 @@ public class LenguageController {
         model.addAttribute("studies", studyService.getAllStudies());
         model.addAttribute("newExperience", new Experience());
         model.addAttribute("experiences", experienceService.getAllExperience());
+        model.addAttribute("newInfo", new Info() );
+        model.addAttribute("infos", infoService.getAllInfo());
 
 
 

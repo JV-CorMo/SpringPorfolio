@@ -1,31 +1,61 @@
-<section class="card m-3 w-100 mx-auto" style="max-width: 900px;">
+<section data-admin="info_form" class="card m-3 w-100 mx-auto" style="max-width: 900px;"  xmlns:th="http://www.thymeleaf.org">
     <!-- Sobre mí -->
     <h2 class="p-4 border-bottom d-flex justify-content-between align-items-center">
         Sobre mí
-      <!--  <span class="fs-6 fw-light text-end"
-              th:text="${newStudy.id != null ? 'Modificar estudio': 'Crear nuevo estudio'}"></span> -->
+      <span class="fs-6 fw-light text-end"
+              th:text="${newInfo.id != null ? 'Modificar datos de información general': 'Crear información general'}"></span>
     </h2>
     <div class="p-5">
-        <form>
+        <form th:action="@{/dashboard/info/guardar}" th:object="${newInfo}" method="post" enctype="multipart/form-data">
+            <input type="hidden" id="infoId" name="id" th:field="*{id}">
             <div class="mb-3">
-                <label for="descCorta" class="form-label">Descripción corta</label>
-                <input type="text" class="form-control" id="descCorta" placeholder="Ej: Desarrollador Full Stack">
+                <label for="namemy" class="form-label">Nombre</label>
+                <input type="text"
+                       class="form-control"
+                       id="namemy" th:field="*{nombre}">
+            </div>
+            <div class="mb-3">
+                <label for="imagenUser" class="form-label">Imagen perfil</label>
+                <input type="file" name="imagen" class="form-control" id="imagenUser">
+            </div>
+            <div class="mb-3">
+                <label for="descCorta" class="form-label">Descripción corta sobre mí</label>
+                <input type="text"
+                       class="form-control"
+                       id="descCorta" th:field="*{descripcion_corta}">
+            </div>
+            <div class="mb-3">
+                <label for="descCortaContacto" class="form-label">Descripción corta de contacto</label>
+                <input type="text"
+                       class="form-control"
+                       id="descCortaContacto" th:field="*{descripcion_contacto}">
             </div>
             <div class="mb-3">
                 <label for="descGeneral" class="form-label">Descripción general</label>
-                <textarea class="form-control" id="descGeneral" rows="4"></textarea>
+                <textarea class="form-control" id="descGeneral" rows="4" th:field="*{descripcion}"></textarea>
             </div>
-
             <div class="mb-3">
-                <label for="imagenUser" class="form-label">Imagen perfil</label>
-                <input type="file" class="form-control" id="imagenUser">
+                <label for="direct" class="form-label">Dirección</label>
+                <textarea class="form-control" id="direct" rows="4" th:field="*{direccion}"></textarea>
             </div>
-
+            <div class="mb-3">
+                <label for="git" class="form-label">Ingresa URL GitHub</label>
+                <input type="text" class="form-control" id="git" th:field="*{github}">
+            </div>
+            <div class="mb-3">
+                <label for="linke" class="form-label">Ingresa URL Linkedin</label>
+                <input type="text" class="form-control" id="linke" th:field="*{linkedin}">
+            </div>
+            <div class="mb-3">
+                <label for="emal" class="form-label">Ingresa URL GitHub</label>
+                <input type="email" class="form-control" id="emal" th:field="*{email}">
+            </div>
             <!-- Botones -->
             <div class="mt-5 d-flex justify-content-center">
-                <button type="button" class="btn btn-outline-danger me-2">Eliminar</button>
-                <button type="button" class="btn btn-outline-success me-2">Crear / Editar</button>
-                <button type="button" class="btn btn-outline-warning">Modificar</button>
+                <button type="submit"
+                        class="btn btn-outline-success me-2"
+                        th:text="${newInfo.id != null ? 'Actualizar' : 'Añadir'}"
+                >Añadir</button>
             </div>
 
             <!-- Notificación -->
