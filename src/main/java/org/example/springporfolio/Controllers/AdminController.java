@@ -37,7 +37,7 @@ public class AdminController {
          model.addAttribute( "newExperience", new Experience() );
          model.addAttribute( "newLenguage", new Lenguage() );
          model.addAttribute( "newInfo", new Info() );
-      //   model.addAttribute( "newInfo", new Info() );
+
 
 
         // Obtengo todos los datos de BD.

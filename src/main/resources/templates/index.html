@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" lang="es">
+<html  xmlns:th="http://www.thymeleaf.org" lang="es"
+       >
 <head>
     <meta charset="UTF-8">
     <meta content="Author" name="JvCorMo">
@@ -20,11 +21,20 @@
 
         }
 
+        .project-img {
+            width: auto;
+            height: 300px;
+            margin: 5px;
+            object-fit: cover;
+        }
+
+
     </style>
 </head>
     <body>
         <header th:insert="~{fragments/header}"></header>
         <main   th:insert="~{fragments/main}"></main>
         <footer th:insert="~{fragments/footer}"></footer>
+        <div th:insert="~{fragments/modalContact}"></div>
     </body>
 </html>

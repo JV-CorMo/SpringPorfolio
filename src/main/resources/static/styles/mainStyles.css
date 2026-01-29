@@ -38,7 +38,18 @@
     border-radius: 8px;
     padding: 1rem;
 }
+/*-- STYLE IMG SECCION PROYECT */
+/* ||||||||||||||||||||||||||| */
+.project-img {
+    width: auto;
+    height: 300px;
+    margin: 5px;
+    object-fit: cover;
+}
 
+
+/*-- END IMG SECCION PROYECT */
+/* ||||||||||||||||||||||||||| */
 /*-- END Styles Body Main --*/
 /* ||||||||||||||||||| */
 

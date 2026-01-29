@@ -1,0 +1,61 @@
+
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="modalContact"
+     class="modal fade" id="contactModal"
+     tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark bg-opacity-90 text-light border-0">
+
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title">Contacto</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="contactForm" th:action="@{/email/enviar}" method="post">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text"
+                   class="form-control bg-dark text-light border-secondary"
+                   required
+                   name="to" id="to" >
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email"
+                   class="form-control bg-dark text-light border-secondary"
+                   required
+                   name="subject" id="subject">
+
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-control bg-dark text-light border-secondary"
+                      rows="3"
+                      required
+                      name="body" id="body"></textarea>
+          </div>
+
+          <div class="mb-2">
+            <input type="checkbox"><span class="ms-2 fs-6 fw-light">Acepto los términos y condiciones</span>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-light">
+              Enviar
+            </button>
+          </div>
+        </form>
+
+        <!-- Mensaje de enviado -->
+        <div id="successMessage" class="text-center mt-3 d-none">
+          <i class="bi bi-check-circle-fill text-success fs-2"></i>
+          <p class="mt-2">Correo enviado correctamente</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -49,7 +49,15 @@
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-envelope-fill text-secondary"></i>
                                 <span class="fw-semibold">Email:</span>
-                                <span th:text="${info.email}">info@jvcormo.com</span>
+                               <!-- <span th:text="${info.email}"></span> -->
+                                <span>
+                                     <button
+                                             class="btn btn-outline-light btn-sm ms-3 padding-y"
+                                             data-bs-toggle="modal"
+                                             data-bs-target="#contactModal">
+                                        Dame un toque
+                                    </button>
+                                </span>
                             </li>
                             <li class="list-group-item bg-dark text-light d-flex align-items-center gap-2">
                                 <i class="bi bi-linkedin text-secondary"></i>
@@ -87,13 +95,17 @@
             <h6 class="text-secondary">Descripción corta</h6>
         </header>
         <!-- Elemento Iterable -->
-        <div th:each="exp : ${experiencias}" class="card bg-dark border-success mb-3">
-            <div class="card-body">
-                <h5 class="card-title" th:text="${exp.empresa}">Empresa 1</h5>
-                <p class="fw-semibold mb-1" th:text="${exp.puesto}">Puesto</p>
-                <p class="card-text" th:text="${exp.descripcion}">Descripción del puesto</p>
-                <span class="badge bg-secondary" th:text="${exp.fecha_inicio}">Fecha inicio</span>
-                <span class="badge bg-secondary" th:text="${exp.fecha_fin}">Fecha fin</span>
+        <div class="row row-cols-1 row-cols-md-2 g-4 ">
+            <div th:each="exp : ${experiencias}" class="col-12 col-md-6 " >
+                <div class="card bg-dark border-success h-100">
+                    <div class="card-body m-4">
+                        <h5 class="card-title" th:text="${exp.empresa}">Empresa 1</h5>
+                        <p class="fw-semibold mb-1" th:text="${exp.puesto}">Puesto</p>
+                        <p class="card-text" th:text="${exp.descripcion}">Descripción del puesto</p>
+                        <span class="badge bg-secondary" th:text="${exp.fecha_inicio}">Fecha inicio</span>
+                        <span class="badge bg-secondary" th:text="${exp.fecha_fin}">Fecha fin</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -105,15 +117,19 @@
             <h6 class="text-secondary">Descripción corta</h6>
         </header>
         <!-- Elemento Iterable -->
-        <div class="card bg-dark border-success mb-3" th:each="study : ${estudios}">
-            <div class="card-body">
-                <h5 class="card-title" th:text="${study.titulo}">Título del estudio</h5>
-                <p class="fw-semibold mb-1" th:text="${study.institucion}">Institución</p>
-                <p class="card-text" th:text="${study.descripcion}">
-                    Descripción del estudio
-                </p>
-                <span class="badge bg-secondary" th:text="${study.fecha_inicio}">Fecha inicio</span>
-                <span class="badge bg-secondary" th:text="${study.fecha_fin}">Fecha fin</span>
+        <div class="row row-cols-1 row-cols-md-2 g-4 ">
+            <div  th:each="study : ${estudios}" class="col-12 col-md-6">
+                <div class="card bg-dark border-success h-100">
+                    <div class="card-body m-4">
+                        <h5 class="card-title" th:text="${study.titulo}">Título del estudio</h5>
+                        <p class="fw-semibold mb-1" th:text="${study.institucion}">Institución</p>
+                        <p class="card-text" th:text="${study.descripcion}">
+                            Descripción del estudio
+                        </p>
+                        <span class="badge bg-secondary" th:text="${study.fecha_inicio}">Fecha inicio</span>
+                        <span class="badge bg-secondary" th:text="${study.fecha_fin}">Fecha fin</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -129,16 +145,19 @@
             <!-- Elemento Iterable / Card -->
             <div class="col-md-4" th:each="proy : ${proyectos}">
                 <div class="card bg-dark border-success h-100 d-flex flex-column" >
-                    <img th:src="${proy.imagen_url}" class="card-img-top" alt="Img Proyecto" style="max-width: 100px">
-                    <div class="card-body">
-                        <h5 class="card-title" th:text="${proy.nombre}">Título del Proyecto</h5>
-                        <p class="card-text" th:text="${proy.descripcion}">
-                            Descripción del proyecto
-                        </p>
-                        <a th:href="${proy.github_url}" class="btn btn-outline-light btn-sm" target="_blank">
-                            GitHub
-                        </a>
-                    </div>
+
+                        <img th:src="${proy.imagen_url}" class="card-img-top project-img" alt="Img Proyecto">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${proy.nombre}">Título del Proyecto</h5>
+                            <p class="card-text" th:text="${proy.descripcion}">
+                                Descripción del proyecto
+                            </p>
+                            <a th:href="${proy.github_url}" class="btn btn-outline-light btn-sm" target="_blank">
+                                GitHub
+                            </a>
+                        </div>
+
+
                     <div class="card-footer text-secondary" th:text="${proy.fecha}">
                         Fecha
                     </div>

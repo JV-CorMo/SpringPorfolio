@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 // Indicamos así, que esta clase maneja solicitudes de HTTP.
-@RestController
+@RestController("/email")
 public class EmailController {
     private final EmailService emailService;
 

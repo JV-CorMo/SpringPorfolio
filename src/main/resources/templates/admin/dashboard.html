@@ -5,7 +5,8 @@
 -->
 
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" lang="es">
+<html  xmlns:th="http://www.thymeleaf.org" lang="es"
+       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta content="Author" name="JvCorMo">
@@ -30,12 +31,14 @@
                         </h1>
                         <div class="me-5">
                             <span>
-                                Hola, Santiago <!-- Nombre Dinámico aquí -->
+                                Hola, <span sec:authentication="name"></span> <!-- Nombre Dinámico aquí -->
                                 <span class="text-success ms-1 fw-bold">✔</span>
                             </span>
-                            <button class="btn btn-outline-danger btn-sm ms-2">
-                                Cerrar sesión
-                            </button>
+                            <form th:action="@{/logout}" method="post">
+                                <button class="btn btn-outline-danger btn-sm ms-2">
+                                    Cerrar sesión
+                                </button>
+                            </form>
                         </div>
                     </header>
                     <!-- Sections forms -->
