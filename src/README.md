@@ -13,6 +13,8 @@ El objetivo principal es demostrar el dominio de:
 - Relaciones entre entidades
 - Integración backend–frontend
 - Buenas prácticas en el diseño de bases de datos
+- Control de acceso mediante Spring Security
+- Implementación de Starter Spring Boot para el enviar correos
 
 ---
 
@@ -26,7 +28,7 @@ Al tratarse de un proyecto académico que puede:
 - almacenarse en documentación
 - subirse a repositorios públicos (GitHub)
 
-se ha optado por **no utilizar datos personales reales**, siguiendo buenas prácticas de:
+he optado por **no utilizar datos personales reales**, siguiendo buenas prácticas de:
 - privacidad
 - ética digital
 - protección de datos
@@ -37,7 +39,7 @@ se ha optado por **no utilizar datos personales reales**, siguiendo buenas prác
 
 ## 🗄️ Base de datos
 Para probar el funcionamiento de este proyecto puedes emplear 
-la siguente estructura básica.
+la siguiente estructura básica.
 
 Sustituye y rellena los datos genéricos puestos en los ( INSERT INTO ) por datos
 a tu elección. 
@@ -227,3 +229,66 @@ INSERT INTO proyecto_lenguaje (
     ID_LENGUAJE
 );
 ```
+---
+> Nota: 
+> 
+> También puedes ahorrar tiempo si manejas la creación de las tablas 
+> mediante _entidades_ de los modelos de datos en la aplicación.
+> 
+> Con JPA / Hibernate + Entidades (@Entity) 
+> 
+> El proyecto ya integra generar tablas automáticamente.
+> 
+> _Si pretendes lanzar a producción asegurate de cambiar en propiedades_
+> _( spring.jpa.hibernate.ddl-auto ) de update a none_ 
+
+```
+> Ejemplo:
+
+@Entity
+@Table(name = "usuarios")
+public class Usuario {
+
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String email;
+}
+```
+--- 
+### 🚷 Spring Security 
+**Manejar la seguridad de la aplicación**
+- Veridicar la identidad del usuario.
+- Autorizaciones de acceso.
+
+Al analizar el código, podrás comprobar que he eliminado la posibilidad de _login_ de usuarios.
+El planteamiento inicialmente adoptado es que los datos del usuario o usuarios con acceso al _área privada_ 
+estén ya dados de alta en la BD para permitir acceso.
+
+Así mismo, para facilitar que Spring Security realíce las comprobaciones de _hash_ válidos para el password, he creado un peño 
+test donde podrás crear los hash aleatorios necesarios para realizar con ellos el INSERT INTO correspondiente.
+
+> Nostante si tu enfoque es permitir el login de usuarios, fichea el código que parte de la implementación para 
+> ello está comentada.
+> 
+> También deberás rectificar y adecuar las _rutas_ en el archivo SecurityConfig
+
+---
+### 📧 Emails en Spring Boot
+**Integración del _starter_ de configuración automática**
+
+El proyecto integra las dependencias y los componentes necesarios para trabajar 
+como cliente SMTP, que apriori evitará configuraciones manuales complejas.
+
+> Deberás realizar para su utilización las configuraciones necesarias en _application.propertes_
+
+**Con las consideraciones de**
+- El proveedor (Gmail, Outlook, SMTP propio) debe existir previamente.
+- Para correos reales, se recomienda usar contraseñas de aplicación.
+- Ideal separar la lógica de envío en un servicio dedicado.
+
+---
+
+
+
+
